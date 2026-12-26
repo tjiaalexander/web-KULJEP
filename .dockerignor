@@ -1,4 +1,11 @@
+<<<<<<< HEAD
 .git
 .gitignore
 node_modules
 .DS_Store
+=======
+.git
+.gitignore
+node_modules
+.DS_Store
+>>>>>>> a2db1c74a17f1baa0dd79227075aa4cb046b67f7

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 FROM php:8.2-apache
 
 COPY . /var/www/html/
@@ -6,3 +7,13 @@ RUN chown -R www-data:www-data /var/www/html \
     && a2enmod rewrite
 
 EXPOSE 80
+=======
+FROM php:8.2-apache
+
+COPY . /var/www/html/
+
+RUN chown -R www-data:www-data /var/www/html \
+    && a2enmod rewrite
+
+EXPOSE 80
+>>>>>>> a2db1c74a17f1baa0dd79227075aa4cb046b67f7
