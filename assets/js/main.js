@@ -14,12 +14,17 @@ const formatRupiah = value => new Intl.NumberFormat("id-ID", {
 function calculateTotal() {
   let total = 0;
   document.querySelectorAll(".menu-item").forEach(item => {
-    const menu = item.querySelector("select").value;
-    const quantity = Math.max(1, Number(item.querySelector(".jumlah").value) || 1);
+    const menu = item.querySelector("select")?.value;
+    const quantity = Math.max(1, Number(item.querySelector(".jumlah")?.value) || 1);
     total += (prices[menu] || 0) * quantity;
   });
-  const totalInput = document.getElementById("totalHarga");
-  if (totalInput) totalInput.value = formatRupiah(total);
+
+  const totalOutput = document.getElementById("totalHarga");
+  if (!totalOutput) return;
+
+  const value = formatRupiah(total);
+  if ("value" in totalOutput) totalOutput.value = value;
+  else totalOutput.textContent = value;
 }
 
 function wireMenuItem(item) {
@@ -27,7 +32,8 @@ function wireMenuItem(item) {
     control.addEventListener("change", calculateTotal);
     control.addEventListener("input", calculateTotal);
   });
-  item.querySelector(".hapus").addEventListener("click", () => {
+
+  item.querySelector(".hapus")?.addEventListener("click", () => {
     const items = document.querySelectorAll(".menu-item");
     if (items.length > 1) item.remove();
     calculateTotal();
@@ -38,7 +44,9 @@ document.querySelectorAll(".menu-item").forEach(wireMenuItem);
 
 document.getElementById("tambahMenu")?.addEventListener("click", () => {
   const wrapper = document.getElementById("menu-wrapper");
-  const template = wrapper.querySelector(".menu-item");
+  const template = wrapper?.querySelector(".menu-item");
+  if (!template) return;
+
   const copy = template.cloneNode(true);
   copy.querySelector("select").selectedIndex = 0;
   copy.querySelector(".jumlah").value = 1;
