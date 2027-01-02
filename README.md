@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # KULJEP — Kuliner Jepara
 
 Website katalog kuliner khas Jepara yang menampilkan makanan, minuman, dan jajanan tradisional beserta formulir pemesanan sederhana.
